@@ -1,0 +1,147 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------------------------------------------------------
+   Brand tokens (space-separated RGB so Tailwind can add alpha).
+   Light is the primary identity; dark is an opt-in remap.
+---------------------------------------------------------- */
+:root {
+  color-scheme: light;
+  --bg: 255 255 255;
+  --surface: 255 255 255;
+  --wash: 245 248 255;       /* #F5F8FF */
+  --warm: 250 247 242;
+  --line: 229 234 242;       /* #E5EAF2 */
+  --ink: 16 24 40;           /* #101828 */
+  --body: 71 84 103;         /* #475467 */
+  --brand: 37 99 235;        /* #2563EB */
+  --brand-text: 29 78 216;
+  --on-brand: 255 255 255;
+  --cyan: 6 182 212;         /* #06B6D4, decorative */
+  --teal: 20 184 166;        /* #14B8A6, decorative */
+  --teal-text: 15 118 110;   /* AA on white */
+}
+
+html.dark {
+  color-scheme: dark;
+  --bg: 9 16 32;
+  --surface: 16 26 48;
+  --wash: 13 23 44;
+  --warm: 22 27 40;
+  --line: 38 52 80;
+  --ink: 238 243 252;
+  --body: 170 184 208;
+  --brand: 96 154 250;
+  --brand-text: 147 187 253;
+  --on-brand: 9 16 32;
+  --cyan: 34 211 238;
+  --teal: 45 212 191;
+  --teal-text: 94 234 212;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  @apply bg-bg font-sans text-body antialiased;
+}
+
+h1, h2, h3, h4 {
+  @apply font-display text-ink;
+  text-wrap: balance;
+}
+
+p { text-wrap: pretty; }
+
+::selection { background: rgb(var(--brand) / 0.2); }
+
+:where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
+  outline: 2px solid rgb(var(--brand));
+  outline-offset: 3px;
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-[76rem] px-5 sm:px-8;
+  }
+
+  .section { @apply py-20 sm:py-28; }
+
+  .display-xl {
+    font-size: clamp(2.75rem, 1.4rem + 5.6vw, 5.5rem);
+    line-height: 0.96;
+    letter-spacing: -0.04em;
+    font-weight: 700;
+  }
+
+  .display-lg {
+    font-size: clamp(2rem, 1.35rem + 2.6vw, 3.4rem);
+    line-height: 1.04;
+    letter-spacing: -0.028em;
+    font-weight: 650;
+  }
+
+  .lead { @apply text-lg leading-relaxed sm:text-xl; }
+
+  .field {
+    @apply w-full rounded-lg border border-line bg-surface px-3.5 py-3 text-base text-ink transition-colors placeholder:text-body/60 hover:border-brand/40 focus:border-brand focus:outline-none focus:ring-4 focus:ring-brand/15 sm:text-[0.95rem];
+  }
+  .field[aria-invalid='true'] { @apply border-red-600; }
+
+  .text-link {
+    @apply inline-flex items-center gap-1.5 font-semibold text-brandText underline decoration-brand/30 decoration-2 underline-offset-4 transition-colors hover:decoration-brand;
+  }
+}
+
+/* Engineering-drawing grid behind the hero composition */
+.draft-grid {
+  background-image:
+    linear-gradient(rgb(var(--brand) / 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--brand) / 0.09) 1px, transparent 1px);
+  background-size: 32px 32px;
+  -webkit-mask-image: radial-gradient(75% 70% at 55% 45%, #000 45%, transparent 100%);
+          mask-image: radial-gradient(75% 70% at 55% 45%, #000 45%, transparent 100%);
+}
+
+/* One orchestrated page-load moment for the hero */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+.rise { animation: rise 0.75s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@keyframes page-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.page-enter { animation: page-in 0.35s ease-out both; }
+
+/* Product previews adapt to their own width, not the screen's */
+.app { container-type: inline-size; }
+.app-rail { display: none; }
+/* On narrow screens, crop to the left of the screenshot so it stays readable */
+.app-shot { aspect-ratio: 4 / 3; object-fit: cover; object-position: left top; }
+/* Phones get one panel per view, so the previews stay short */
+@container (max-width: 439.98px) {
+  .app-extra { display: none; }
+}
+@container (min-width: 440px) {
+  .app-rail { display: flex; }
+  .app-shot { aspect-ratio: auto; }
+  .app-cols { grid-template-columns: 1.15fr 1fr; }
+  .app-cols-list { grid-template-columns: 1fr 1.3fr; }
+}

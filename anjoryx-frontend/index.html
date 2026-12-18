@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ANJORYX Technologies — Engineering the Next Era</title>
+    <!-- data-rh lets react-helmet replace these per page instead of duplicating them -->
+    <meta data-rh="true" name="description" content="ANJORYX Technologies builds websites, web applications, APIs, business automation and software products for institutes, gyms and growing businesses." />
+    <meta name="theme-color" content="#FFFFFF" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="ANJORYX Technologies" />
+    <meta data-rh="true" property="og:title" content="ANJORYX Technologies — Engineering the Next Era" />
+    <meta data-rh="true" property="og:description" content="Websites, web applications, APIs, automation and software products for growing businesses." />
+    <meta data-rh="true" property="og:url" content="https://www.anjoryx.com/" />
+    <meta data-rh="true" property="og:image" content="https://www.anjoryx.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta data-rh="true" name="twitter:image" content="https://www.anjoryx.com/og-image.png" />
+
+    <script type="application/ld+json">
+      {"@context":"https://schema.org","@type":"Organization","name":"ANJORYX Technologies","slogan":"Engineering the Next Era.","email":"anjoryx.tech@gmail.com","url":"https://www.anjoryx.com/","logo":"https://www.anjoryx.com/apple-touch-icon.png","sameAs":["https://www.linkedin.com/company/anjoryx-technologies/","https://github.com/Harsh5453"]}
+    </script>
+
+    <!-- Apply the saved theme before first paint so there is no light/dark flash. Light is the default. -->
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('anjoryx-theme');
+          if (t === 'dark') document.documentElement.classList.add('dark');
+          else document.documentElement.classList.add('light');
+        } catch (e) {
+          document.documentElement.classList.add('light');
+        }
+      })();
+    </script>
+
+  </head>
+  <body>
+    <noscript>ANJORYX Technologies needs JavaScript to display this site. Email us at anjoryx.tech@gmail.com.</noscript>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
